@@ -10,12 +10,12 @@ namespace Harness
 {
     /// <summary>A wearable harness: belt, thigh hoops and two pistons driven by crossed cords. Model authored in the 3D model repository.</summary>
     [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
-    [BepInDependency(Hub.Guid, "^2.1.0")] // RestraintHub 2.1: the panel (U), PutOn / TakeOff, mission settings, arousal
+    [BepInDependency(Hub.Guid, "^2.5.0")] // RestraintHub 2.5 (shipped with FMF): FMF's screen (U), PutOn / TakeOff, mission settings, arousal
     public sealed class Plugin : BasePlugin
     {
         public const string PluginGuid = "FlanderDev.SFM.Harness";
         public const string PluginName = "Harness";
-        public const string PluginVersion = "2.1.0";
+        public const string PluginVersion = "3.0.0";
 
         internal static ManualLogSource Logger;
         internal static Wearable Entry;
