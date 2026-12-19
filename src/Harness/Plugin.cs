@@ -10,7 +10,7 @@ namespace Harness
 {
     /// <summary>A wearable harness: belt, thigh hoops and two pistons driven by crossed cords. Model authored in the 3D model repository.</summary>
     [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
-    [BepInDependency(Hub.Guid, "^2.5.0")] // RestraintHub 2.5 (shipped with FMF): FMF's screen (U), PutOn / TakeOff, mission settings, arousal
+    [BepInDependency(Hub.Guid, "^2.7.0")] // RestraintHub 2.7 (shipped with FMF; link connectors came in 2.7): FMF's screen (U), PutOn / TakeOff, mission settings, arousal
     public sealed class Plugin : BasePlugin
     {
         public const string PluginGuid = "FlanderDev.SFM.Harness";
@@ -51,6 +51,14 @@ namespace Harness
                 OnSave = Patches.Save,
                 OnLoad = Patches.Load,
                 OnNewGame = () => HarnessController.Instance?.OnNewGame(),
+                // RestraintHub 2.7: where FMF's links hook to it (measured on her 2026-12-19; Bone = the model part).
+                Connectors = new[]
+                {
+                    new Connector { Id = "front", Label = () => "Harness (front ring)", Bone = () => LinkPart("/Harness/LockRing"), Capacity = 2 },
+                    new Connector { Id = "left", Label = () => "Harness (left D-ring)", Bone = () => LinkPart("/Harness/RingR"), Capacity = 2 },
+                    new Connector { Id = "right", Label = () => "Harness (right D-ring)", Bone = () => LinkPart("/Harness/RingL"), Capacity = 2 },
+                    new Connector { Id = "back", Label = () => "Harness (back)", Bone = () => LinkPart("/Harness/rear_strap"), Capacity = 2 },
+                },
                 Holds = BodyParts.None,
                 IsWorn = () => HarnessController.Instance != null && HarnessController.Instance.Machine.Worn,
                 Blocks = () => RestraintHub.Blocks.None,
@@ -60,6 +68,20 @@ namespace Harness
             };
             Hub.Register(Entry);
             Logger.LogInfo("[SFM-ACCEPT] load: " + PluginName + " " + PluginVersion + " ready");
+        }
+
+        // --- links (RestraintHub 2.7): points FMF's chains, ropes and leashes hook to while it is worn ----------------------------
+        private static readonly System.Collections.Generic.Dictionary<string, UnityEngine.Transform> _linkParts =
+            new System.Collections.Generic.Dictionary<string, UnityEngine.Transform>();
+
+        /// <summary>A part of the model by its path (found once, again after a rebuild); null while it is not there.</summary>
+        private static UnityEngine.Transform LinkPart(string path)
+        {
+            if (_linkParts.TryGetValue(path, out var t) && t != null) return t;
+            var go = UnityEngine.GameObject.Find(path);
+            t = go == null ? null : go.transform;
+            _linkParts[path] = t;
+            return t;
         }
     }
 }

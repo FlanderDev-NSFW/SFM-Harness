@@ -10,7 +10,7 @@ Model: made for this mod by FlanderDev, the design after fan art by [yakou450770
 ## Requirements
 - Secret Flasher Manaka (tested with v1.1.3)
 - BepInEx 6 for IL2CPP (tested with build 738)
-- **FMF 1.0.0** or newer - it brings RestraintHub 2.5, which this version needs (a standalone RestraintHub 2.4 or older is not enough)
+- **FMF 1.0.0** or newer - it brings RestraintHub 2.7, which this version needs (a standalone RestraintHub 2.4 or older is not enough)
 
 ## Install
 Extract the zip into the game folder (the folder with `SecretFlasherManaka.exe`). You get `BepInEx/plugins/Harness/`.
@@ -21,6 +21,9 @@ can be worn together with the other restraints, and it blocks none of her action
 
 Every push of a piston raises her arousal (the pink bar on the left), by how far it went in (`Arousal.FrontPerPush` /
 `RearPerPush` in the settings; the restraint rules' `Arousal.Scale` (FMF > Settings > Restraint keys & rules) scales all restraints, 0 = off).
+
+**Links:** while it is on, FMF's Links tab (and its aiming mode) offers the front ring, both side D-rings and the back strap as connection points - hook a chain, rope or
+leash from there to a floor ring, a post, a wall eye or a pole, and she can't walk further than the link is long.
 
 ## Settings
 `BepInEx/config/FlanderDev.SFM.Harness.cfg` (created on the first start). Most useful:

@@ -45,3 +45,8 @@ Harness.HarnessController::Status` (size, strokes, cord lengths). Log markers: `
 
 ## Next
 - Influence the ecstasy gauge like the game's piston machine (planned; `docs/knowledge/api-notes/player-stats.md`).
+
+## Links (RestraintHub 2.7, 2026-12-19, L3)
+`Wearable.Connectors` (in `Plugin.cs`): the front ring, both side D-rings and the back strap - FMF's links hook there while it is worn. Each point is a part of the model (or her
+bone), found by path once and again after a rebuild; positions measured on her through FMF (`LinkDebug.Parts`). Checked in FMF's
+dev copy: the points listed while worn and gone when taken off (FMF unhooks a link whose end is gone after 1 s).
